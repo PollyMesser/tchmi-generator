@@ -1,0 +1,18 @@
+:root {
+  font: 13px/1.5 system-ui, sans-serif;
+  color: #222;
+  background: #f0f4f8;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  height: 100vh;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
