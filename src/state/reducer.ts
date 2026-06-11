@@ -77,7 +77,9 @@ export function reducer(state: PageConfig, action: Action): PageConfig {
       const colCount = card.columns.length;
       const targetRows = count + 1; // +1 for header row
       while (card.cellTypes.length < targetRows) {
-        card.cellTypes.push(new Array(colCount).fill('TcHmiTextblock') as ControlType[]);
+        // new rows inherit the type from row 1 (first data row) per column
+        const defaults = card.cellTypes[1] ?? new Array(colCount).fill('TcHmiTextblock');
+        card.cellTypes.push([...defaults] as ControlType[]);
       }
       card.cellTypes = card.cellTypes.slice(0, targetRows);
       card.dataRowCount = count;
@@ -89,6 +91,12 @@ export function reducer(state: PageConfig, action: Action): PageConfig {
       const { cardIndex, rowIndex, colIndex, controlType } = action.payload;
       if (rowIndex === 0) return state; // header row is always TcHmiTextblock
       cards[cardIndex].cellTypes[rowIndex][colIndex] = controlType;
+      // row 1 is the column default — propagate to all other data rows
+      if (rowIndex === 1) {
+        for (let r = 2; r < cards[cardIndex].cellTypes.length; r++) {
+          cards[cardIndex].cellTypes[r][colIndex] = controlType;
+        }
+      }
       return { ...state, cards };
     }
 

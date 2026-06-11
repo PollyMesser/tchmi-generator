@@ -43,6 +43,8 @@ export function CellTypeGrid({ cardIndex, columns, cellTypes, dispatch }: Props)
               <td style={tdLabelStyle}>
                 {ri === 0 ? (
                   <span style={{ color: '#888', fontStyle: 'italic' }}>Header</span>
+                ) : ri === 1 ? (
+                  <span title="Setzt den Standard für alle Zeilen dieser Spalte">Z1 *</span>
                 ) : (
                   `Z${ri}`
                 )}
