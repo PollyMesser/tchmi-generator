@@ -61,7 +61,7 @@ function buildControlAttrs(
       return `<div id="${id}"
      data-tchmi-type="${fqtn}"
      ${posAttrs}${heightAttr}
-     data-tchmi-value="%s%ADS.PLACEHOLDER_${id}|BindingMode=TwoWay%/s%"
+     data-tchmi-value=""
      data-tchmi-text-horizontal-alignment="Left"
      data-tchmi-zindex="1">
 </div>`;
@@ -78,7 +78,7 @@ function buildControlAttrs(
      data-tchmi-value-font-size="16"
      data-tchmi-min-value="0"
      data-tchmi-max-value="100"
-     data-tchmi-value="%s%ADS.PLACEHOLDER_${id}|BindingMode=TwoWay%/s%"
+     data-tchmi-value=""
      data-tchmi-value-horizontal-alignment="Center">
 <script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
 {"top":3,"right":3,"bottom":3,"left":3}

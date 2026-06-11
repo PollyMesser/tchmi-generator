@@ -72,7 +72,7 @@ export function emptyCard(): CardConfig {
     cellTypes: [
       ['TcHmiTextblock', 'TcHmiTextblock'],
       ['TcHmiTextblock', 'TcHmiTextblock'],
-      ['TcHmiTextblock', 'TcHmiCheckbox'],
+      ['TcHmiTextblock', 'TcHmiTextblock'],
     ],
   };
 }
@@ -82,7 +82,7 @@ export function emptyButton(): ButtonConfig {
     id: newId(),
     name: 'Btn1',
     label: 'Settings',
-    popupContentPath: 'Pages/Settings/Settings.content',
+    popupContentPath: '',
     popupHeaderText: 'Settings',
     popupHeight: 600,
   };
